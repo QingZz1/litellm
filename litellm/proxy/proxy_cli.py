@@ -48,6 +48,29 @@ def append_query_params(url, params) -> str:
     return modified_url  # type: ignore
 
 
+def run_separate_health_app():
+    """Start the health app in a separate process when enabled."""
+    if os.getenv("SEPARATE_HEALTH_APP") != "1":
+        return
+
+    print("LiteLLM Health Endpoints: Starting separate health app")
+    from threading import Thread
+
+    def _start_health_app():
+        import uvicorn
+
+        from litellm.proxy.health_app_factory import build_health_app
+
+        uvicorn.run(
+            build_health_app(),
+            host=os.getenv("HEALTH_APP_HOST", "0.0.0.0"),
+            port=int(os.getenv("HEALTH_APP_PORT", "4001")),
+        )
+
+    thread = Thread(target=_start_health_app, daemon=True)
+    thread.start()
+
+
 class ProxyInitializationHelpers:
     @staticmethod
     def _echo_litellm_version():
@@ -531,6 +554,13 @@ def run_server(  # noqa: PLR0915
             app,
             save_worker_config,
         )
+    elif skip_server_startup:
+        from .proxy_server import (
+            KeyManagementSettings,
+            ProxyConfig,
+            app,
+            save_worker_config,
+        )
     else:
         try:
             from .proxy_server import (
@@ -729,8 +759,11 @@ def run_server(  # noqa: PLR0915
                 os.environ["DATABASE_URL"] = database_url
 
         if (
-            os.getenv("DATABASE_URL", None) is not None
-            or os.getenv("DIRECT_URL", None) is not None
+            skip_server_startup is False
+            and (
+                os.getenv("DATABASE_URL", None) is not None
+                or os.getenv("DIRECT_URL", None) is not None
+            )
         ):
             try:
                 from litellm.secret_managers.main import get_secret
@@ -788,7 +821,16 @@ def run_server(  # noqa: PLR0915
             litellm._turn_on_debug()
 
         # DO NOT DELETE - enables global variables to work across files
-        from litellm.proxy.proxy_server import app  # noqa
+        if skip_server_startup:
+            print(  # noqa
+                "LiteLLM: Setup complete. Skipping server startup as requested."
+            )
+            return
+
+        try:
+            from litellm.proxy.proxy_server import app  # noqa
+        except Exception:
+            from proxy_server import app  # noqa
         
         # --- SEPARATE HEALTH APP LOGIC ---
         # To run the health app separately, use:
