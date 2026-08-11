@@ -1256,6 +1256,8 @@ class Logging(LiteLLMLoggingBaseClass):
         standard_logging_object: Optional[StandardLoggingPayload] = None,
     ):
         try:
+            if hasattr(self, "stream") and getattr(self.stream, "closed", False):
+                return start_time, end_time, result
             if start_time is None:
                 start_time = self.start_time
             if end_time is None:
