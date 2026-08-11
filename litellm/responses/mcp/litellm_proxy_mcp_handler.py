@@ -20,9 +20,10 @@ class LiteLLM_Proxy_MCP_Handler:
         """
         if tools:
             for tool in tools:
-                if (isinstance(tool, dict) and 
-                    tool.get("type") == "mcp" and 
-                    tool.get("server_url") == "litellm_proxy"):
+                if isinstance(tool, dict):
+                    if tool.get("type") == "mcp" and tool.get("server_url") == "litellm_proxy":
+                        return True
+                elif getattr(tool, "type", None) == "mcp" and getattr(tool, "server_url", None) == "litellm_proxy":
                     return True
         return False
     
@@ -39,9 +40,12 @@ class LiteLLM_Proxy_MCP_Handler:
         
         if tools:
             for tool in tools:
-                if (isinstance(tool, dict) and 
-                    tool.get("type") == "mcp" and 
-                    tool.get("server_url") == "litellm_proxy"):
+                if isinstance(tool, dict):
+                    if tool.get("type") == "mcp" and tool.get("server_url") == "litellm_proxy":
+                        mcp_tools_with_litellm_proxy.append(tool)
+                    else:
+                        other_tools.append(tool)
+                elif getattr(tool, "type", None) == "mcp" and getattr(tool, "server_url", None) == "litellm_proxy":
                     mcp_tools_with_litellm_proxy.append(tool)
                 else:
                     other_tools.append(tool)
