@@ -408,3 +408,25 @@ class MistralConfig(OpenAIGPTConfig):
         )
 
         return final_response_obj
+
+
+class MistralEmbeddingConfig:
+    """
+    Reference: https://docs.mistral.ai/api/#operation/createEmbedding
+    """
+
+    def __init__(self) -> None:
+        pass
+
+    @classmethod
+    def get_config(cls):
+        return {}
+
+    def get_supported_openai_params(self):
+        return ["encoding_format"]
+
+    def map_openai_params(self, non_default_params: dict, optional_params: dict):
+        for param, value in non_default_params.items():
+            if param == "encoding_format":
+                optional_params["encoding_format"] = value
+        return optional_params
