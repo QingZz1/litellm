@@ -493,6 +493,8 @@ class AnthropicChatCompletion(BaseLLM):
                     )
                 # If client is already a proper handler, use as-is
 
+                max_tokens = data.get("max_tokens") or optional_params.get("max_tokens", 4096)
+
                 try:
                     response = client.post(
                         api_base,
