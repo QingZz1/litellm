@@ -257,7 +257,7 @@ async def get_service_provider_config(request: Request):
         "resourceType": "ServiceProviderConfig",
         "location": str(request.url),
     }
-    return SCIMServiceProviderConfig(meta=meta)
+    return SCIMServiceProviderConfig(meta=meta, authenticationSchemes=[{"type": "oauthbearertoken", "name": "OAuth Bearer Token", "description": "Authentication via LiteLLM API key"}])
 
 
 # User Endpoints
