@@ -80,7 +80,7 @@ async def ollama_aembeddings(
     return model_response
 
 
-def ollama_embeddings(
+async def ollama_embeddings(
     api_base: str,
     model: str,
     prompts: list,
@@ -116,7 +116,7 @@ def ollama_embeddings(
     total_input_tokens = 0
     output_data = []
 
-    response =  litellm.module_level_client.post(url=url, json=data)
+    response = await litellm.module_level_aclient.post(url=url, json=data)
 
     response_json = response.json()
 
