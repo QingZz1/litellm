@@ -2487,3 +2487,11 @@ class DynamicPromptManagementParamLiteral(str, Enum):
     @classmethod
     def list_all_params(cls):
         return [param.value for param in cls]
+
+
+
+def get_valid_models(*args, **kwargs):
+    """Compatibility wrapper to avoid import-time circular dependencies."""
+    from litellm.utils import get_valid_models as _get_valid_models
+
+    return _get_valid_models(*args, **kwargs)
