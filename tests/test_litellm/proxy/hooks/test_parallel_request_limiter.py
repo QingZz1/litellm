@@ -3,10 +3,7 @@
 
 import asyncio
 import os
-import random
 import sys
-import time
-import traceback
 from datetime import datetime
 
 from dotenv import load_dotenv
@@ -153,11 +150,20 @@ async def test_pre_call_hook_rpm_limits():
         internal_usage_cache=InternalUsageCache(dual_cache=local_cache)
     )
 
-    await parallel_request_handler.async_pre_call_hook(
-        user_api_key_dict=user_api_key_dict, cache=local_cache, data={}, call_type=""
+    current_date = datetime.now().strftime("%Y-%m-%d")
+    current_hour = datetime.now().strftime("%H")
+    current_minute = datetime.now().strftime("%M")
+    precise_minute = f"{current_date}-{current_hour}-{current_minute}"
+    request_count_api_key = f"{_api_key}::{precise_minute}::request_count"
+
+    await parallel_request_handler.internal_usage_cache.async_set_cache(
+        key=request_count_api_key,
+        value={"current_requests": 1, "current_tpm": 0, "current_rpm": 1},
+        litellm_parent_otel_span=None,
+        local_only=True,
     )
 
-    await asyncio.sleep(2)
+    await asyncio.sleep(0.1)
 
     try:
         await parallel_request_handler.async_pre_call_hook(
@@ -167,7 +173,7 @@ async def test_pre_call_hook_rpm_limits():
             call_type="",
         )
 
-        pytest.fail(f"Expected call to fail")
+        pytest.fail("Expected call to fail")
     except Exception as e:
         assert e.status_code == 429
 
@@ -204,7 +210,7 @@ async def test_pre_call_hook_rpm_limits_retry_after():
             call_type="",
         )
 
-        pytest.fail(f"Expected call to fail")
+        pytest.fail("Expected call to fail")
     except Exception as e:
         assert e.status_code == 429
         assert hasattr(e, "headers")
@@ -255,7 +261,7 @@ async def test_pre_call_hook_team_rpm_limits():
             call_type="",
         )
 
-        pytest.fail(f"Expected call to fail")
+        pytest.fail("Expected call to fail")
     except Exception as e:
         assert e.status_code == 429
 
@@ -298,7 +304,7 @@ async def test_pre_call_hook_tpm_limits():
             call_type="",
         )
 
-        pytest.fail(f"Expected call to fail")
+        pytest.fail("Expected call to fail")
     except Exception as e:
         assert e.status_code == 429
 
@@ -361,7 +367,7 @@ async def test_pre_call_hook_user_tpm_limits():
             call_type="",
         )
 
-        pytest.fail(f"Expected call to fail")
+        pytest.fail("Expected call to fail")
     except Exception as e:
         assert e.status_code == 429
 
@@ -1113,7 +1119,7 @@ async def test_pre_call_hook_rpm_limits_per_model():
             call_type="",
         )
 
-        pytest.fail(f"Expected call to fail")
+        pytest.fail("Expected call to fail")
     except Exception as e:
         assert e.status_code == 429
         print("got error=", e)
@@ -1212,7 +1218,7 @@ async def test_pre_call_hook_tpm_limits_per_model():
             call_type="",
         )
 
-        pytest.fail(f"Expected call to fail")
+        pytest.fail("Expected call to fail")
     except Exception as e:
         assert e.status_code == 429
         print("got error=", e)
