@@ -591,10 +591,15 @@ async def get_guardrail_info(guardrail_id: str):
                 status_code=404, detail=f"Guardrail with ID {guardrail_id} not found"
             )
 
-        litellm_params: Optional[LitellmParams] = result.get("litellm_params")
-        result_litellm_params_dict = (
-            litellm_params.model_dump(exclude_none=True) if litellm_params else {}
-        )
+        litellm_params = result.get("litellm_params")
+        if litellm_params is None:
+            result_litellm_params_dict = {}
+        elif hasattr(litellm_params, "model_dump"):
+            result_litellm_params_dict = litellm_params.model_dump(exclude_none=True)
+        elif isinstance(litellm_params, dict):
+            result_litellm_params_dict = litellm_params
+        else:
+            result_litellm_params_dict = dict(litellm_params)
         masked_litellm_params_dict = _get_masked_values(
             result_litellm_params_dict,
             unmasked_length=4,
