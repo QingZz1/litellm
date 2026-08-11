@@ -484,7 +484,10 @@ def hf_chat_template(  # noqa: PLR0915
                                 new_messages.append({"role": "user", "content": ""})
                     new_messages.append(reformatted_messages[-1])
                     rendered_text = template.render(
-                        bos_token=bos_token, eos_token=eos_token, messages=new_messages
+                        bos_token=bos_token,
+                        eos_token=eos_token,
+                        messages=new_messages,
+                        add_generation_prompt=True,
                     )
 
         return rendered_text
