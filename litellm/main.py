@@ -1177,12 +1177,15 @@ def completion(  # type: ignore # noqa: PLR0915
             )
 
         provider_config: Optional[BaseConfig] = None
-        if custom_llm_provider is not None and custom_llm_provider in [
-            provider.value for provider in LlmProviders
-        ]:
-            provider_config = ProviderConfigManager.get_provider_chat_config(
-                model=model, provider=LlmProviders(custom_llm_provider)
-            )
+        if custom_llm_provider is not None:
+            try:
+                provider_enum = LlmProviders(custom_llm_provider)
+            except ValueError:
+                provider_enum = None
+            if provider_enum is not None:
+                provider_config = ProviderConfigManager.get_provider_chat_config(
+                    model=model, provider=provider_enum
+                )
 
         if provider_config is not None:
             messages = provider_config.translate_developer_role_to_system_role(
