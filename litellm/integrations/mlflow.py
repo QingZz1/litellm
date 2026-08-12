@@ -162,11 +162,12 @@ class MlflowLogger(CustomLogger):
     def _construct_input(self, kwargs):
         """Construct span inputs with optional parameters"""
         inputs = {"messages": kwargs.get("messages")}
+        optional_params = kwargs.get("optional_params", {}) or {}
         if tools := kwargs.get("tools"):
             inputs["tools"] = tools
 
         for key in ["functions", "tools", "stream", "tool_choice", "user"]:
-            if value := kwargs.get("optional_params", {}).pop(key, None):
+            if value := optional_params.get(key):
                 inputs[key] = value
 
         if prediction := kwargs.get("prediction"):
