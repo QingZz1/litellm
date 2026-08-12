@@ -2629,7 +2629,8 @@ class ProxyConfig:
                 and db_router_settings.param_value is not None
             ):
                 _router_settings = db_router_settings.param_value
-                llm_router.update_settings(**_router_settings)
+                if isinstance(_router_settings, dict):
+                    llm_router.update_settings(**_router_settings)
 
     def _add_general_settings_from_db_config(
         self, config_data: dict, general_settings: dict, proxy_logging_obj: ProxyLogging
