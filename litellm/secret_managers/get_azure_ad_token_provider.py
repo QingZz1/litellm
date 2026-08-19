@@ -33,15 +33,17 @@ def get_azure_ad_token_provider() -> Callable[[], str]:
         os.environ.get("AZURE_CREDENTIAL", AzureCredentialType.ClientSecretCredential)
     )
     if cred == AzureCredentialType.ClientSecretCredential:
-        credential = ClientSecretCredential(
+        credential: ClientSecretCredential = ClientSecretCredential(
             client_id=os.environ["AZURE_CLIENT_ID"],
             client_secret=os.environ["AZURE_CLIENT_SECRET"],
             tenant_id=os.environ["AZURE_TENANT_ID"],
         )
     elif cred == AzureCredentialType.ManagedIdentityCredential:
-        credential = ManagedIdentityCredential(client_id=os.environ["AZURE_CLIENT_ID"])
+        credential: ManagedIdentityCredential = ManagedIdentityCredential(
+            client_id=os.environ["AZURE_CLIENT_ID"]
+        )
     elif cred == AzureCredentialType.CertificateCredential:
-        credential = CertificateCredential(
+        credential: CertificateCredential = CertificateCredential(
             client_id=os.environ["AZURE_CLIENT_ID"],
             tenant_id=os.environ["AZURE_TENANT_ID"],
             certificate_path=os.environ["AZURE_CERTIFICATE_PATH"],
