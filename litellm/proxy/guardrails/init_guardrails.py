@@ -120,8 +120,14 @@ class InitializeGuardrails:
         litellm_params_data = guardrail["litellm_params"]
         verbose_proxy_logger.debug("litellm_params= %s", litellm_params_data)
 
+        # Include annotations from parent classes (PresidioConfigModel) to get inherited fields
+        all_annotations = {}
+        for base in LitellmParams.__mro__:
+            if base != object and "__annotations__" in base.__dict__:
+                all_annotations.update(base.__dict__["__annotations__"])
+        
         _litellm_params_kwargs = {
-            k: litellm_params_data.get(k) for k in LitellmParams.__annotations__.keys()
+            k: litellm_params_data.get(k) for k in all_annotations.keys()
         }
 
         litellm_params = LitellmParams(**_litellm_params_kwargs)  # type: ignore
