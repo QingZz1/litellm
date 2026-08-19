@@ -249,7 +249,7 @@ Then provide a clear, concise answer based on your reasoning."""
             # Prepend reasoning instructions to existing system message
             for i, msg in enumerate(messages):
                 if msg.get("role") == "system":
-                    existing_content = msg.get("content", "")
+                    existing_content: Any = msg.get("content", "")
                     reasoning_prompt = self._get_mistral_reasoning_system_prompt()
                     
                     # Handle both string and list content
