@@ -158,11 +158,14 @@ async def list_guardrails_v2():
         guardrail_configs: List[GuardrailInfoResponse] = []
         seen_guardrail_ids = set()
         for guardrail in guardrails:
+            litellm_params_dict = guardrail.get("litellm_params") or {}
+            # Convert dict to LitellmParams instance for type consistency
+            litellm_params_instance = LitellmParams(**litellm_params_dict) if litellm_params_dict else None
             guardrail_configs.append(
                 GuardrailInfoResponse(
                     guardrail_id=guardrail.get("guardrail_id"),
                     guardrail_name=guardrail.get("guardrail_name"),
-                    litellm_params=guardrail.get("litellm_params"),
+                    litellm_params=litellm_params_instance,
                     guardrail_info=guardrail.get("guardrail_info"),
                     created_at=guardrail.get("created_at"),
                     updated_at=guardrail.get("updated_at"),
@@ -176,11 +179,14 @@ async def list_guardrails_v2():
         for guardrail in in_memory_guardrails:
             # only add guardrails that are not in DB guardrail list already
             if guardrail.get("guardrail_id") not in seen_guardrail_ids:
+                litellm_params_dict = guardrail.get("litellm_params") or {}
+                # Convert dict to BaseLitellmParams instance for type consistency
+                litellm_params_instance = LitellmParams(**litellm_params_dict) if litellm_params_dict else None
                 guardrail_configs.append(
                     GuardrailInfoResponse(
                         guardrail_id=guardrail.get("guardrail_id"),
                         guardrail_name=guardrail.get("guardrail_name"),
-                        litellm_params=dict(guardrail.get("litellm_params") or {}),
+                        litellm_params=litellm_params_instance,
                         guardrail_info=dict(guardrail.get("guardrail_info") or {}),
                         guardrail_definition_location="config",
                     )
@@ -591,9 +597,11 @@ async def get_guardrail_info(guardrail_id: str):
                 status_code=404, detail=f"Guardrail with ID {guardrail_id} not found"
             )
 
-        litellm_params: Optional[LitellmParams] = result.get("litellm_params")
+        litellm_params_dict = result.get("litellm_params") or {}
+        # Convert dict to LitellmParams instance for model_dump
+        litellm_params_instance = LitellmParams(**litellm_params_dict) if litellm_params_dict else None
         result_litellm_params_dict = (
-            litellm_params.model_dump(exclude_none=True) if litellm_params else {}
+            litellm_params_instance.model_dump(exclude_none=True) if litellm_params_instance else {}
         )
         masked_litellm_params_dict = _get_masked_values(
             result_litellm_params_dict,
