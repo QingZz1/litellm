@@ -9,12 +9,14 @@ from litellm.proxy.common_utils.callback_utils import initialize_callbacks_on_pr
 
 # v2 implementation
 from litellm.types.guardrails import (
+    BedrockGuardrailConfigModel,
     Guardrail,
     GuardrailEventHooks,
     GuardrailItem,
     GuardrailItemSpec,
     LakeraCategoryThresholds,
     LitellmParams,
+    PresidioConfigModel,
 )
 
 from .guardrail_registry import guardrail_initializer_registry
@@ -120,8 +122,10 @@ class InitializeGuardrails:
         litellm_params_data = guardrail["litellm_params"]
         verbose_proxy_logger.debug("litellm_params= %s", litellm_params_data)
 
+        # Include inherited annotations from parent classes (PresidioConfigModel, BedrockGuardrailConfigModel)
+        _litellm_params_annotations = {**LitellmParams.__annotations__, **PresidioConfigModel.__annotations__, **BedrockGuardrailConfigModel.__annotations__}
         _litellm_params_kwargs = {
-            k: litellm_params_data.get(k) for k in LitellmParams.__annotations__.keys()
+            k: litellm_params_data.get(k) for k in _litellm_params_annotations.keys()
         }
 
         litellm_params = LitellmParams(**_litellm_params_kwargs)  # type: ignore
