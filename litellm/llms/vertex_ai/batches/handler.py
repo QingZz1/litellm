@@ -46,6 +46,10 @@ class VertexAIBatchPrediction(VertexLLM):
         default_api_base = self.create_vertex_url(
             vertex_location=vertex_location or "us-central1",
             vertex_project=vertex_project or project_id,
+            partner="vertex_ai",
+            stream=False,
+            model="",
+            api_base=None,
         )
 
         if len(default_api_base.split(":")) > 1:
@@ -117,14 +121,18 @@ class VertexAIBatchPrediction(VertexLLM):
         )
         return vertex_batch_response
 
+    @staticmethod
     def create_vertex_url(
-        self,
         vertex_location: str,
         vertex_project: str,
+        partner: str,
+        stream: bool,
+        model: str,
+        api_base: Optional[str] = None,
     ) -> str:
         """Return the base url for the vertex garden models"""
-        #  POST https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/batchPredictionJobs
-        return f"https://{vertex_location}-aiplatform.googleapis.com/v1/projects/{vertex_project}/locations/{vertex_location}/batchPredictionJobs"
+        api_base = api_base or f"https://{vertex_location}-aiplatform.googleapis.com"
+        return f"{api_base}/v1/projects/{vertex_project}/locations/{vertex_location}/batchPredictionJobs"
 
     def retrieve_batch(
         self,
@@ -148,6 +156,10 @@ class VertexAIBatchPrediction(VertexLLM):
         default_api_base = self.create_vertex_url(
             vertex_location=vertex_location or "us-central1",
             vertex_project=vertex_project or project_id,
+            partner="vertex_ai",
+            stream=False,
+            model="",
+            api_base=None,
         )
 
         # Append batch_id to the URL
