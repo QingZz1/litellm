@@ -305,8 +305,7 @@ if MCP_AVAILABLE:
         all_tools = []
         for server_id in allowed_mcp_servers:
             server = global_mcp_server_manager.get_mcp_server_by_id(server_id)
-            if server is None:
-                continue
+            assert server is not None, f"Server {server_id} not found in registry"
 
             # Get server-specific auth header if available
             server_auth_header = None
