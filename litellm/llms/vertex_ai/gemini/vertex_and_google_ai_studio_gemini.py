@@ -1614,7 +1614,19 @@ class VertexLLM(VertexBase):
 
         try:
             response = client.post(url=url, headers=headers, json=data)  # type: ignore
-            response.raise_for_status()
+            if isinstance(response, dict):
+                # Handle cases where the response is a dictionary instead of an HTTPResponse object
+                response_status = response.get("status_code")
+                response_body = response.get("body") or response.get("content")
+                response_headers = response.get("headers", {})
+                if response_status and response_status >= 400:
+                    raise httpx.HTTPStatusError(
+                        f"Request failed with status code {response_status}",
+                        request=None,
+                        response=httpx.Response(response_status, headers=response_headers, content=response_body)
+                    )
+            else:
+                response.raise_for_status()
         except httpx.HTTPStatusError as err:
             error_code = err.response.status_code
             raise VertexAIError(
