@@ -5,6 +5,8 @@
 # |   https://github.com/BerriAI/litellm/issues/  |
 # +-----------------------------------------------+
 #
+from litellm.proxy.guardrails.constants import PRESIDIO_ENABLED
+
 #  Tell us how we can improve! - Krrish & Ishaan
 
 
@@ -91,10 +93,16 @@ class _OPTIONAL_PresidioPIIMasking(CustomGuardrail):
                 raise Exception(
                     f"An error occurred: {str(e)}, file_path={ad_hoc_recognizers}"
                 )
-        self.validate_environment(
-            presidio_analyzer_api_base=presidio_analyzer_api_base,
-            presidio_anonymizer_api_base=presidio_anonymizer_api_base,
-        )
+        if not PRESIDIO_ENABLED:
+            self.validate_environment(
+                presidio_analyzer_api_base=presidio_analyzer_api_base,
+                presidio_anonymizer_api_base=presidio_anonymizer_api_base,
+            )
+        else:
+            self.validate_environment(
+                presidio_analyzer_api_base=presidio_analyzer_api_base,
+                presidio_anonymizer_api_base=presidio_anonymizer_api_base,
+            )
 
     def validate_environment(
         self,
