@@ -48,6 +48,10 @@ def append_query_params(url, params) -> str:
     return modified_url  # type: ignore
 
 
+def run_separate_health_app():
+    from litellm.proxy._types import LiteLLM_Uptime_Kpis
+
+
 class ProxyInitializationHelpers:
     @staticmethod
     def _echo_litellm_version():
