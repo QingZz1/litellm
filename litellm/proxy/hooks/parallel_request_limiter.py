@@ -442,7 +442,8 @@ class _PROXY_MaxParallelRequestsHandler(CustomLogger):
             )  # don't block execution for cache updates
         )
 
-        return
+        if user_api_key_dict.user_id:
+            await self._handle_user_api_key_limit_exceeded(user_api_key_dict)
 
     async def async_log_success_event(  # noqa: PLR0915
         self, kwargs, response_obj, start_time, end_time
