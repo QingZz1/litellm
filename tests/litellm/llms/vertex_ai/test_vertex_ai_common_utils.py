@@ -17,7 +17,8 @@ from litellm.llms.vertex_ai.common_utils import (
     get_vertex_location_from_url,
     get_vertex_project_id_from_url,
     set_schema_property_ordering,
-    _get_vertex_url
+    _get_vertex_url,
+    stream
 )
 
 
