@@ -1345,7 +1345,7 @@ class Logging(LiteLLMLoggingBaseClass):
                         ]
                     else:
                         self.model_call_details["response_cost"] = (
-                            self._response_cost_calculator(result=logging_result)
+                            self._response_cost_calculator(result=logging_result, **extra_body)
                         )
                     ## STANDARDIZED LOGGING PAYLOAD
 
