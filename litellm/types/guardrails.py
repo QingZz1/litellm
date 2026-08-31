@@ -328,6 +328,24 @@ class LakeraV2GuardrailConfigModel(BaseModel):
     )
 
 
+def _convert_guardrail_config_to_dict(guardrail_config: GuardrailConfig) -> Dict:
+    """Converts GuardrailConfig to a dictionary."""
+    if guardrail_config is None:
+        return {}
+
+    # Convert optional fields to dictionary
+    optional_fields = {
+        "input_guardrails": guardrail_config.input_guardrails,
+        "output_guardrails": guardrail_config.output_guardrails,
+        "pre_call_hook": guardrail_config.pre_call_hook,
+        "post_call_hook": guardrail_config.post_call_hook,
+        "guardrail_mode": guardrail_config.guardrail_mode,
+        "dev_info": guardrail_config.dev_info,
+    }
+
+    return {k: v for k, v in optional_fields.items() if v is not None}
+
+
 class LassoGuardrailConfigModel(BaseModel):
     """Configuration parameters for the Lasso guardrail"""
 
