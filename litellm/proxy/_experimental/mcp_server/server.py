@@ -306,6 +306,7 @@ if MCP_AVAILABLE:
         for server_id in allowed_mcp_servers:
             server = global_mcp_server_manager.get_mcp_server_by_id(server_id)
             if server is None:
+                # skip server if not found
                 continue
 
             # Get server-specific auth header if available
