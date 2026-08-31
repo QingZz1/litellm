@@ -78,6 +78,6 @@ def convert_url_to_base64(url: str) -> str:
             verbose_logger.exception(e)
             # print(e)
             pass
-    raise Exception(
+    raise LitellmImageFetchException(
         f"Error: Unable to fetch image from URL after 3 attempts. url={url}"
     )
