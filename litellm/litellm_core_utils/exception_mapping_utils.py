@@ -2295,7 +2295,7 @@ def exception_type(  # type: ignore  # noqa: PLR0915
             for error_type in litellm.LITELLM_EXCEPTION_TYPES:
                 if isinstance(e, error_type):
                     setattr(e, "litellm_response_headers", litellm_response_headers)
-                    raise e  # it's already mapped
+                    raise e  # it is already mapped
             raised_exc = APIConnectionError(
                 message="{}\n{}".format(original_exception, traceback.format_exc()),
                 llm_provider="",
