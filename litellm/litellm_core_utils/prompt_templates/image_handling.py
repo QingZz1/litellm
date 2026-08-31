@@ -6,7 +6,6 @@ import base64
 
 from httpx import Response
 
-import litellm
 from litellm import verbose_logger
 from litellm.caching.caching import InMemoryCache
 
@@ -17,8 +16,9 @@ in_memory_cache = InMemoryCache(max_size_in_memory=MAX_IMGS_IN_MEMORY)
 
 def _process_image_response(response: Response, url: str) -> str:
     if response.status_code != 200:
-        raise Exception(
-            f"Error: Unable to fetch image from URL. Status code: {response.status_code}, url={url}"
+        raise litellm.exceptions.LitellmAPIError(
+            status_code=response.status_code,
+            message=f"Error: Unable to fetch image from URL. Status code: {response.status_code}, url={url}",
         )
 
     image_bytes = response.content
