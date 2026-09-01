@@ -696,6 +696,7 @@ class LangFuseLogger:
                 filter(lambda k: k.startswith("generation_"), clean_metadata.keys())
             ):
                 if stripped not in generation_params:
+                    stripped = key.replace("generation_", "")
                     generation_params[stripped] = clean_metadata[key]
 
             parent_observation_id = metadata.get("parent_observation_id", None)
