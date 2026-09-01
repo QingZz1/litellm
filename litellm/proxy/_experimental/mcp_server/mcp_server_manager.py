@@ -816,7 +816,6 @@ class MCPServerManager:
 
         scope_value = params.get("scope")
         scopes = [s for s in (scope_value.split() if scope_value else []) if s]
-        scopes = scopes or None
 
         return resource_metadata_url, scopes
 
@@ -824,7 +823,7 @@ class MCPServerManager:
         self, resource_metadata_url: str
     ) -> Tuple[List[str], Optional[List[str]]]:
         if not resource_metadata_url:
-            return [], None
+            return [], []
 
         try:
             async with httpx.AsyncClient(timeout=10.0, follow_redirects=True) as client:
