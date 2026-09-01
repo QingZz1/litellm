@@ -181,8 +181,8 @@ class OnyxGuardrail(CustomGuardrail):
             )
 
             return response
-        except HTTPException as e:
-            raise e
+        except HTTPException:
+            raise
         except Exception as e:
             verbose_proxy_logger.error(f"Error in post-call Onyx Guard: {str(e)}")
             return response
