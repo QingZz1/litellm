@@ -131,7 +131,7 @@ class AmazonNovaCanvasConfig:
             inpainting_params: Dict[str, Any] = image_generation_config.pop(
                 "inpaintingParams", {}
             )
-            inpainting_params = {"text": text, **inpainting_params}
+            inpainting_params = {"text": text, **inpainting_params}  # type: ignore
             try:
                 inpainting_params_typed = AmazonNovaCanvasInpaintingParams(
                     **inpainting_params
