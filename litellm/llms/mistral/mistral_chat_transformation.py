@@ -258,7 +258,7 @@ Then provide a clear, concise answer based on your reasoning."""
                         new_content = f"{reasoning_prompt}\n\n{existing_content}"
                     elif isinstance(existing_content, list):
                         # List content - prepend reasoning prompt as text block
-                        new_content = [
+                        new_content: Union[str, List] = [
                             {"type": "text", "text": reasoning_prompt + "\n\n"}
                         ] + existing_content
                     else:
