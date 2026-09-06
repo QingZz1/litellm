@@ -13,6 +13,7 @@ from litellm.types.llms.openai import CreateBatchRequest
 from litellm.types.llms.vertex_ai import (
     VERTEX_CREDENTIALS_TYPES,
     VertexAIBatchPredictionJob,
+    VertexPartnerProvider,
 )
 from litellm.types.utils import LiteLLMBatch
 
@@ -46,6 +47,10 @@ class VertexAIBatchPrediction(VertexLLM):
         default_api_base = self.create_vertex_url(
             vertex_location=vertex_location or "us-central1",
             vertex_project=vertex_project or project_id,
+            partner=None,
+            stream=None,
+            model="",
+            api_base=None,
         )
 
         if len(default_api_base.split(":")) > 1:
@@ -117,10 +122,14 @@ class VertexAIBatchPrediction(VertexLLM):
         )
         return vertex_batch_response
 
+    @staticmethod
     def create_vertex_url(
-        self,
         vertex_location: str,
         vertex_project: str,
+        partner: VertexPartnerProvider,
+        stream: Optional[bool],
+        model: str,
+        api_base: Optional[str] = None,
     ) -> str:
         """Return the base url for the vertex garden models"""
         #  POST https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/batchPredictionJobs
@@ -148,6 +157,10 @@ class VertexAIBatchPrediction(VertexLLM):
         default_api_base = self.create_vertex_url(
             vertex_location=vertex_location or "us-central1",
             vertex_project=vertex_project or project_id,
+            partner=None,
+            stream=None,
+            model="",
+            api_base=None,
         )
 
         # Append batch_id to the URL
