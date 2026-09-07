@@ -290,11 +290,11 @@ if MCP_AVAILABLE:
             allowed_mcp_servers = [
                 server_id
                 for server_id in allowed_mcp_servers
-                if any(
+                if (server := global_mcp_server_manager.get_mcp_server_by_id(server_id)) is not None and any(
                     server_alias.lower() in mcp_servers_lower
                     for server_alias in [
-                        global_mcp_server_manager.get_mcp_server_by_id(server_id).alias,
-                        global_mcp_server_manager.get_mcp_server_by_id(server_id).server_name,
+                        server.alias,
+                        server.server_name,
                         server_id,
                     ]
                     if server_alias is not None
