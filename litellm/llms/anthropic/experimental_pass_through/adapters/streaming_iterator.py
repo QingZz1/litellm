@@ -45,6 +45,7 @@ class AnthropicStreamWrapper(AdapterCompletionStreamWrapper):
         text="",
     )
     chunk_queue: deque = deque()  # Queue for buffering multiple chunks
+    pending_new_content_block: bool = False
 
     def __next__(self):
         from .transformation import LiteLLMAnthropicMessagesAdapter
