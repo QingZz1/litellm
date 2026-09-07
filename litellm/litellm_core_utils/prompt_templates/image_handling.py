@@ -72,7 +72,7 @@ def convert_url_to_base64(url: str) -> str:
     client = litellm.module_level_client
     for _ in range(3):
         try:
-            response = client.get(url, follow_redirects=True)
+            response = client.post(url, follow_redirects=True)
             return _process_image_response(response, url)
         except Exception as e:
             verbose_logger.exception(e)
