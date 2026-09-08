@@ -15,7 +15,7 @@ base_llm_http_handler = BaseLLMHTTPHandler()
 def completion(
     model: str,
     messages: list,
-    api_base: str,
+    api_base: Optional[str],
     custom_llm_provider: str,
     model_response: ModelResponse,
     encoding,
@@ -68,7 +68,7 @@ def completion(
 async def acompletion(
     model: str,
     messages: list,
-    api_base: str,
+    api_base: Optional[str],
     custom_llm_provider: str,
     model_response: ModelResponse,
     encoding,
@@ -79,7 +79,7 @@ async def acompletion(
     stream: Optional[bool] = False,
     fake_stream: bool = False,
     api_key: Optional[str] = None,
-    headers: Optional[dict] = {},
+    headers: Optional[dict] = None,
     client=None,
     provider_config: Optional[MistralConfig] = None,
 ):
