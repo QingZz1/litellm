@@ -816,7 +816,6 @@ class MCPServerManager:
 
         scope_value = params.get("scope")
         scopes = [s for s in (scope_value.split() if scope_value else []) if s]
-        scopes = scopes or None
 
         return resource_metadata_url, scopes
 
