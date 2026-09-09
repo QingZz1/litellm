@@ -592,6 +592,8 @@ async def get_guardrail_info(guardrail_id: str):
             )
 
         litellm_params: Optional[LitellmParams] = result.get("litellm_params")
+        if litellm_params is not None:
+            litellm_params = LitellmParams(**litellm_params)
         result_litellm_params_dict = (
             litellm_params.model_dump(exclude_none=True) if litellm_params else {}
         )
