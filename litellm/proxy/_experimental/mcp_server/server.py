@@ -308,6 +308,9 @@ if MCP_AVAILABLE:
             if server is None:
                 continue
 
+            # Type guard: server is guaranteed to be non-None after the check above
+            assert server is not None
+
             # Get server-specific auth header if available
             server_auth_header = None
             if mcp_server_auth_headers and server.alias is not None:
